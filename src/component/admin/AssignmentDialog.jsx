@@ -23,7 +23,7 @@ const AssignmentDialog = ({ open, mode, initialValues, onClose, onSubmit, submit
     const [loadingOptions, setLoadingOptions] = useState(false);
 
     const {
-        register,
+        // register,
         handleSubmit,
         control,
         reset,

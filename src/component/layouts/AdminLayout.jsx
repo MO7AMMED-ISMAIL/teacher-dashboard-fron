@@ -7,8 +7,8 @@ import {
     Toolbar, Typography, Avatar, Menu, MenuItem, Tooltip,
 } from '@mui/material';
 import {
-    Menu as MenuIcon, Dashboard, People, School,
-    BarChart, Settings, Logout, AdminPanelSettings, MenuBook, Link, HowToReg,
+    Menu as MenuIcon, Dashboard, School,
+    BarChart, Settings, Logout, AdminPanelSettings,
 } from '@mui/icons-material';
 import { useDispatch, useSelector } from 'react-redux';
 import { logout, selectCurrentUser } from '../../store/index';

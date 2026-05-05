@@ -2,7 +2,7 @@
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import {
     Box, Typography, Card, CardContent, Stack, MenuItem, TextField,
-    CircularProgress, Alert, Chip, Tabs, Tab,
+    Alert, Chip, Tabs, Tab,
 } from '@mui/material';
 
 import subjectsApi from '../../api/services/subjectsApi';
