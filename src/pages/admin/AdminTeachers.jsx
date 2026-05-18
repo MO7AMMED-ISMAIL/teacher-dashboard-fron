@@ -64,7 +64,7 @@ const AdminTeachers = () => {
     const handleFormSubmit = async (values) => {
         try {
             if (dialogMode === 'edit' && editingTeacher) {
-                await teachersApi.update(editingTeacher._id, values);
+                await teachersApi.update(editingTeacher.id, values);
             } else {
                 await teachersApi.create(values);
                 setPage(0);
@@ -74,7 +74,6 @@ const AdminTeachers = () => {
             await fetchTeachers();
         } catch (err) {
             setSubmitError(err.response?.data?.message || 'فشل حفظ بيانات المعلم');
-            throw err;
         }
     };
 
@@ -83,7 +82,7 @@ const AdminTeachers = () => {
         if (!deleteTarget) return;
         setDeleting(true);
         try {
-            await teachersApi.remove(deleteTarget._id);
+            await teachersApi.remove(deleteTarget.id);
             setDeleteTarget(null);
             // If we just deleted the last record on this page, step back
             if (teachers.length === 1 && page > 0) setPage(page - 1);
@@ -110,22 +109,22 @@ const AdminTeachers = () => {
                             width: 36, height: 36, fontSize: 14,
                         }}
                     >
-                        {t.name?.[0]?.toUpperCase()}
+                        {t.full_name?.[0]?.toUpperCase()}
                     </Avatar>
-                    {t.name}
+                    {t.full_name}
                 </Box>
             ),
         },
         { id: 'email',   label: 'البريد الإلكتروني' },
-        { id: 'subject', label: 'المادة', render: (t) => t.subject || '—' },
+        { id: 'subject', label: 'المادة', render: (t) => t.subject_specialization || '—' },
         { id: 'phone',   label: 'الهاتف',   render: (t) => t.phone   || '—' },
         {
             id: 'status',
             label: 'الحالة',
             render: (t) => (
                 <Chip
-                    label={t.isActive ? 'نشط' : 'غير نشط'}
-                    color={t.isActive ? 'success' : 'default'}
+                    label={t.is_active ? 'نشط' : 'غير نشط'}
+                    color={t.is_active ? 'success' : 'default'}
                     size="small"
                 />
             ),

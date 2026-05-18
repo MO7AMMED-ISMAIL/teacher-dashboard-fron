@@ -93,7 +93,7 @@ const AdminDashboard = () => {
 
             <Grid container spacing={4}>
                 {/* Alerts Section */}
-                <Grid item xs={12} md={6}>
+                <Grid size={{ xs: 12, md: 6 }}>
                     <Card elevation={0} sx={{ border: `1px solid ${theme.palette.divider}`, height: '100%' }}>
                         <CardContent>
                             <Stack direction="row" alignItems="center" gap={1} mb={2}>
@@ -119,7 +119,7 @@ const AdminDashboard = () => {
                     </Card>
                 </Grid>
 
-                <Grid item xs={12} md={6}>
+                <Grid size={{ xs: 12, md: 6 }}>
                     <Card elevation={0} sx={{ border: `1px solid ${theme.palette.divider}`, height: '100%' }}>
                         <CardContent>
                             <Stack direction="row" alignItems="center" gap={1} mb={2}>

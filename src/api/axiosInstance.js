@@ -3,7 +3,7 @@ import axios from 'axios';
 import { store } from '../store';
 import { logout } from '../store';
 
-const BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000/api';
+const BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:5001/api/v1';
 
 const axiosInstance = axios.create({
     baseURL: BASE_URL,

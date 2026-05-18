@@ -32,13 +32,29 @@ const LoginPage = () => {
         setServerError('');
         try {
             const response = await authApi.dashboardLogin(data);
-            const { user, token } = response.data;
+            const responseData = response.data;
 
-            dispatch(setCredentials({ user, token }));
+            // Handle both wrapped { data: { user, session } } and flat { user, session } responses
+            const payload = responseData?.data || responseData;
+            const { user, session } = payload || {};
 
-            if (user.role === 'admin') navigate('/admin', { replace: true });
-            else if (user.role === 'teacher') navigate('/teacher', { replace: true });
+            const role = user?.user_metadata?.role || user?.role;
+            const userData = {
+                name: user?.user_metadata?.full_name || user?.full_name || user?.name || user?.email,
+                email: user?.email,
+                role: role,
+                full_name: user?.user_metadata?.full_name || user?.full_name
+            };
+
+            // Use access_token (common in Supabase/OAuth) or accessToken (camelCase)
+            const token = session?.access_token || session?.accessToken || payload?.token;
+
+            dispatch(setCredentials({ user: userData, token }));
+
+            if (role === 'admin') navigate('/admin', { replace: true });
+            else if (role === 'teacher') navigate('/teacher', { replace: true });
             else navigate('/', { replace: true });
+
         } catch (err) {
             setServerError(
                 err.response?.data?.message || 'فشل تسجيل الدخول. يرجى التحقق من بياناتك.'

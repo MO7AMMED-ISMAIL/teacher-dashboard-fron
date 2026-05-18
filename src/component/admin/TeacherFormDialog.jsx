@@ -50,12 +50,12 @@ const TeacherFormDialog = ({ open, mode, initialValues, onClose, onSubmit, submi
         if (!open) return;
         if (isEdit && initialValues) {
             reset({
-                name:     initialValues.name     || '',
+                name:     initialValues.full_name     || '',
                 email:    initialValues.email    || '',
                 password: '',
-                subject:  initialValues.subject  || '',
+                subject:  initialValues.subject_specialization  || '',
                 phone:    initialValues.phone    || '',
-                isActive: initialValues.isActive ?? true,
+                isActive: initialValues.is_active ?? true,
             });
         } else {
             reset(defaultValues);
@@ -64,9 +64,17 @@ const TeacherFormDialog = ({ open, mode, initialValues, onClose, onSubmit, submi
     }, [open, isEdit, initialValues, reset]);
 
     const submit = async (values) => {
-        const payload = { ...values };
+        console.log(values);
+        const data = {
+            full_name: values.name,
+            email: values.email,
+            password: values.password,
+            subject_specialization: values.subject,
+            phone: values.phone || null,
+        }
+        const payload = { ...data };
         if (isEdit && !payload.password) delete payload.password;
-        if (!isEdit) delete payload.isActive;
+        if (!isEdit) delete payload.is_active;
         await onSubmit(payload);
     };
 
